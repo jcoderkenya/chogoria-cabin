@@ -13,10 +13,16 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
+      - name: Prepare public site
+        run: |
+          mkdir -p dist/images dist/video
+          cp index.html _redirects dist/
+          cp images/*.jpg dist/images/
+          cp video/cabin-birds.mp4 dist/video/
+
       - name: Publish to Cloudflare Pages
-        uses: cloudflare/pages-action@v1
+        uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          projectName: 'chogoria-cabin'
-          directory: '.'
+          command: pages deploy dist --project-name=chogoria-cabin
