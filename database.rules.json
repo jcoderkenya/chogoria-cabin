@@ -1,0 +1,8 @@
+{
+  "rules": {
+    "status": {
+      ".read": true,
+      ".write": "auth != null && auth.uid === 'wsxx20WPwxYUfUvDlkLtGSUcH2B2'"
+    }
+  }
+}

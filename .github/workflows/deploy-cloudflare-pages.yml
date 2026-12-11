@@ -16,7 +16,7 @@ jobs:
       - name: Prepare public site
         run: |
           mkdir -p dist/images dist/video
-          cp index.html _redirects dist/
+          cp index.html admin.html _redirects dist/
           cp images/*.jpg dist/images/
           cp video/cabin-birds.mp4 dist/video/
 

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Chogoria Cabin | Manager Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cabin: {
+              forest: '#44614D',
+              forestLight: '#56735A',
+              gold: '#C59A45',
+              cream: '#FAF7F2',
+              charcoal: '#1F2923'
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="min-h-screen bg-cabin-cream font-sans text-cabin-charcoal antialiased">
+  <header class="border-b border-cabin-gold/40 bg-cabin-forest px-5 py-5 text-white">
+    <div class="mx-auto flex max-w-xl items-center justify-between">
+      <div>
+        <h1 class="font-serif text-2xl font-bold tracking-wide">CHOGORIA CABIN</h1>
+        <p class="text-xs font-bold uppercase tracking-widest text-cabin-gold">Manager Control Portal</p>
+      </div>
+      <span class="rounded-full border border-emerald-300/30 bg-black/20 px-3 py-1 text-xs text-emerald-200">Live status</span>
+    </div>
+  </header>
+
+  <main class="mx-auto flex w-full max-w-xl flex-col justify-center px-5 py-10">
+    <section id="signInPanel" class="rounded-3xl border border-stone-200 bg-white p-7 shadow-lg sm:p-9">
+      <div class="mb-5 text-center">
+        <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-cabin-forest text-2xl text-cabin-gold">🔒</div>
+        <h2 class="font-serif text-3xl font-bold">Manager sign in</h2>
+        <p class="mt-1 text-sm text-stone-600">Sign in with your authorized Firebase account.</p>
+      </div>
+      <form id="signInForm" class="space-y-4">
+        <label class="block text-sm font-semibold" for="email">
+          Email
+          <input id="email" name="email" type="email" autocomplete="username" required class="mt-1 w-full rounded-xl border border-stone-300 bg-stone-50 px-4 py-3 outline-none focus:border-cabin-forest focus:ring-2 focus:ring-cabin-forest/20">
+        </label>
+        <label class="block text-sm font-semibold" for="password">
+          Password
+          <input id="password" name="password" type="password" autocomplete="current-password" required class="mt-1 w-full rounded-xl border border-stone-300 bg-stone-50 px-4 py-3 outline-none focus:border-cabin-forest focus:ring-2 focus:ring-cabin-forest/20">
+        </label>
+        <p id="signInError" class="hidden rounded-xl bg-rose-50 p-3 text-sm text-rose-800" role="alert"></p>
+        <button id="signInButton" type="submit" class="w-full rounded-xl bg-cabin-forest px-5 py-3.5 text-sm font-bold uppercase tracking-wider text-white transition hover:bg-cabin-forestLight disabled:cursor-wait disabled:opacity-60">Sign in</button>
+      </form>
+    </section>
+
+    <section id="dashboardPanel" class="hidden space-y-5">
+      <div class="rounded-3xl border border-stone-200 bg-white p-7 text-center shadow-md">
+        <p class="text-xs font-bold uppercase tracking-wider text-stone-500">Current website status</p>
+        <div id="statusBadge" class="my-4 inline-flex items-center gap-2 rounded-full bg-stone-100 px-5 py-2.5 text-sm font-bold text-stone-700" aria-live="polite">
+          <span id="statusDot" class="h-3 w-3 rounded-full bg-stone-400"></span>
+          <span id="statusText">Connecting to Firebase…</span>
+        </div>
+        <p id="lastUpdated" class="text-xs text-stone-500"></p>
+      </div>
+
+      <div class="space-y-3 rounded-3xl border border-stone-200 bg-white p-6 shadow-md">
+        <h2 class="mb-4 text-center text-xs font-bold uppercase tracking-wider text-stone-500">Update cabin availability</h2>
+        <button type="button" data-available="false" class="w-full rounded-2xl bg-rose-700 p-5 text-left text-white transition hover:bg-rose-800 disabled:cursor-wait disabled:opacity-60">
+          <span class="block text-xs font-bold uppercase tracking-widest text-rose-200">Cabin taken</span>
+          <span class="mt-1 block font-serif text-2xl font-bold">Mark as fully booked</span>
+          <span class="mt-1 block text-xs text-rose-100">Stops new website bookings and shows the fully booked notice.</span>
+        </button>
+        <button type="button" data-available="true" class="w-full rounded-2xl bg-emerald-800 p-5 text-left text-white transition hover:bg-emerald-900 disabled:cursor-wait disabled:opacity-60">
+          <span class="block text-xs font-bold uppercase tracking-widest text-emerald-200">Cabin free</span>
+          <span class="mt-1 block font-serif text-2xl font-bold">Mark as available</span>
+          <span class="mt-1 block text-xs text-emerald-100">Re-enables online booking and payments.</span>
+        </button>
+        <p id="dashboardError" class="hidden rounded-xl bg-rose-50 p-3 text-sm text-rose-800" role="alert"></p>
+      </div>
+
+      <div class="flex gap-3 text-sm">
+        <a href="/" class="flex-1 rounded-xl bg-stone-200 px-4 py-3 text-center font-bold text-stone-800 transition hover:bg-stone-300">View live website</a>
+        <button id="signOutButton" type="button" class="rounded-xl border border-stone-300 bg-white px-5 py-3 font-bold text-stone-700 transition hover:bg-stone-50">Sign out</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pb-6 text-center text-xs text-stone-400">Chogoria Cabin · Private Management System</footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+    import {
+      getDatabase,
+      onValue,
+      ref,
+      set
+    } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDdAXxEccgzwthZyYJH7twK8r_BamvGwd8",
+      authDomain: "chogoria-cabin-4cbd9.firebaseapp.com",
+      databaseURL: "https://chogoria-cabin-4cbd9-default-rtdb.firebaseio.com",
+      projectId: "chogoria-cabin-4cbd9",
+      storageBucket: "chogoria-cabin-4cbd9.firebasestorage.app",
+      messagingSenderId: "72372439150",
+      appId: "1:72372439150:web:60a287c3747a91e0393e7f",
+      measurementId: "G-7K0V09DJKG"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const database = getDatabase(app);
+    const statusRef = ref(database, "status");
+    const signInPanel = document.getElementById("signInPanel");
+    const dashboardPanel = document.getElementById("dashboardPanel");
+    const signInForm = document.getElementById("signInForm");
+    const signInButton = document.getElementById("signInButton");
+    const signInError = document.getElementById("signInError");
+    const dashboardError = document.getElementById("dashboardError");
+    const statusBadge = document.getElementById("statusBadge");
+    const statusDot = document.getElementById("statusDot");
+    const statusText = document.getElementById("statusText");
+    const lastUpdated = document.getElementById("lastUpdated");
+    const availabilityButtons = [...document.querySelectorAll("[data-available]")];
+    let stopListening = null;
+    let isStatusLoaded = false;
+
+    function showError(element, error) {
+      element.textContent = error?.message || "Something went wrong. Please try again.";
+      element.classList.remove("hidden");
+    }
+
+    function renderStatus(data) {
+      const available = data?.available !== false;
+      statusBadge.className = available
+        ? "my-4 inline-flex items-center gap-2 rounded-full bg-emerald-100 px-5 py-2.5 text-sm font-bold text-emerald-900"
+        : "my-4 inline-flex items-center gap-2 rounded-full bg-rose-100 px-5 py-2.5 text-sm font-bold text-rose-900";
+      statusDot.className = available
+        ? "h-3 w-3 rounded-full bg-emerald-600"
+        : "h-3 w-3 rounded-full bg-rose-600";
+      statusText.textContent = available ? "AVAILABLE (Accepting bookings)" : "FULLY BOOKED (Bookings disabled)";
+      lastUpdated.textContent = data?.updated ? `Last changed: ${data.updated}` : "Status has not been changed yet.";
+    }
+
+    function startStatusListener() {
+      if (stopListening) stopListening();
+      isStatusLoaded = false;
+      availabilityButtons.forEach(button => { button.disabled = true; });
+      statusText.textContent = "Connecting to Firebase…";
+      stopListening = onValue(statusRef, snapshot => {
+        renderStatus(snapshot.val());
+        isStatusLoaded = true;
+        availabilityButtons.forEach(button => { button.disabled = false; });
+        dashboardError.classList.add("hidden");
+      }, error => {
+        showError(dashboardError, error);
+        statusText.textContent = "Could not load status";
+        availabilityButtons.forEach(button => { button.disabled = true; });
+      });
+    }
+
+    signInForm.addEventListener("submit", async event => {
+      event.preventDefault();
+      signInError.classList.add("hidden");
+      signInButton.disabled = true;
+      try {
+        const formData = new FormData(signInForm);
+        await signInWithEmailAndPassword(auth, formData.get("email"), formData.get("password"));
+        signInForm.reset();
+      } catch (error) {
+        showError(signInError, error);
+      } finally {
+        signInButton.disabled = false;
+      }
+    });
+
+    availabilityButtons.forEach(button => {
+      button.addEventListener("click", async () => {
+        if (!auth.currentUser || !isStatusLoaded) return;
+        availabilityButtons.forEach(item => { item.disabled = true; });
+        dashboardError.classList.add("hidden");
+        const available = button.dataset.available === "true";
+        const updated = new Date().toLocaleString("en-KE", { timeZone: "Africa/Nairobi" });
+        try {
+          await set(statusRef, {
+            available,
+            label: available ? "AVAILABLE" : "FULLY BOOKED",
+            updated
+          });
+        } catch (error) {
+          showError(dashboardError, error);
+        } finally {
+          availabilityButtons.forEach(item => { item.disabled = !isStatusLoaded; });
+        }
+      });
+    });
+
+    document.getElementById("signOutButton").addEventListener("click", async () => {
+      dashboardError.classList.add("hidden");
+      try {
+        await signOut(auth);
+      } catch (error) {
+        showError(dashboardError, error);
+      }
+    });
+
+    onAuthStateChanged(auth, user => {
+      signInPanel.classList.toggle("hidden", Boolean(user));
+      dashboardPanel.classList.toggle("hidden", !user);
+      if (user) {
+        startStatusListener();
+      } else {
+        if (stopListening) stopListening();
+        stopListening = null;
+        isStatusLoaded = false;
+      }
+    });
+  </script>
+</body>
+</html>
